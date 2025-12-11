@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.borsatahmin.ui.MainController">
+
+    <!-- Top Section -->
+    <top>
+        <VBox spacing="10" styleClass="top-section">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Borsa Tahmin - Stock Prediction System" styleClass="title"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Tickers (comma separated):"/>
+                <TextField fx:id="tickerInput" promptText="e.g., THYAO, AKBNK, GARAN"
+                          HBox.hgrow="ALWAYS" prefWidth="400"/>
+                <Button fx:id="analyzeButton" text="Analyze" onAction="#handleAnalyze"
+                       styleClass="primary-button"/>
+                <Button fx:id="analyzeBISTButton" text="Analyze BIST" onAction="#handleAnalyzeBIST"
+                       styleClass="primary-button"/>
+                <Button text="Clear" onAction="#handleClearResults" styleClass="secondary-button"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="statusLabel" text="Status: Ready"/>
+                <ProgressBar fx:id="progressBar" prefWidth="200" progress="0"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center Section - Results Table -->
+    <center>
+        <VBox spacing="5">
+            <padding>
+                <Insets top="5" right="15" bottom="5" left="15"/>
+            </padding>
+
+            <Label text="Analysis Results" styleClass="section-title"/>
+
+            <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tickerColumn" text="Ticker" prefWidth="80"/>
+                    <TableColumn fx:id="timestampColumn" text="Timestamp" prefWidth="150"/>
+                    <TableColumn fx:id="priceColumn" text="Price" prefWidth="100"/>
+                    <TableColumn fx:id="lstmColumn" text="LSTM" prefWidth="80"/>
+                    <TableColumn fx:id="xgboostColumn" text="XGBoost" prefWidth="80"/>
+                    <TableColumn fx:id="ensembleColumn" text="Ensemble" prefWidth="90"/>
+                    <TableColumn fx:id="confidenceColumn" text="Confidence" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Bottom Section - Log Area -->
+    <bottom>
+        <VBox spacing="5">
+            <padding>
+                <Insets top="5" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Log" styleClass="section-title"/>
+            <TextArea fx:id="logArea" editable="false" prefHeight="150"
+                     wrapText="true" styleClass="log-area"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>
